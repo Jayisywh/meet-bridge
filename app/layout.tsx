@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Inter } from "next/font/google";
 import Footer from "@/components/Footer";
+import { AuthProvider } from "./context/AuthContext";
+import { Toaster } from "sonner";
+import { QueryProvider } from "./context/QueryContext";
 
 export const metadata: Metadata = {
   title: "Meet Bridge",
@@ -18,11 +21,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <main className="min-h-screen bg-linear-to-b from-blue-50 to-white">
-          {children}
-        </main>
-
-        <Footer />
+        <QueryProvider>
+          <AuthProvider>
+            <main className="min-h-screen bg-linear-to-b from-blue-50 to-white">
+              {children}
+            </main>
+            <Toaster />
+            <Footer />
+          </AuthProvider>
+        </QueryProvider>
       </body>
     </html>
   );
