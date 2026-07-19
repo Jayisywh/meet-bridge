@@ -8,22 +8,7 @@ import {
   useState,
 } from "react";
 import { SafeUser, TokenResponse } from "../types/auth";
-import axios from "axios";
-
-const API_BASE = "http://127.0.0.1:8000/api";
-
-const api = axios.create({
-  baseURL: API_BASE,
-  headers: { "Content-Type": "application/json" },
-});
-
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("access_token");
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
+import api from "@/lib/api";
 
 interface AuthContextType {
   user: SafeUser | null;
@@ -48,29 +33,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const getCurrentUser = async () => {
-      const token = localStorage.getItem("access_token");
-      if (!token) {
+      const accessToken = localStorage.getItem("access_token");
+      const refreshToken = localStorage.getItem("refresh_token");
+
+      if (!accessToken && !refreshToken) {
         setIsLoading(false);
         return;
       }
+
       try {
         setIsLoading(true);
-        const token = localStorage.getItem("access_token");
-        if (!token) {
-          setIsLoading(false);
-          return;
-        }
+
         const { data } = await api.get("/auth/me");
         setUser(data);
       } catch (error) {
-        console.log(error);
-        localStorage.removeItem("access_token");
-        localStorage.removeItem("refresh_token");
+        console.error("Could not restore session:", error);
         setUser(null);
       } finally {
         setIsLoading(false);
       }
     };
+
     getCurrentUser();
   }, []);
 

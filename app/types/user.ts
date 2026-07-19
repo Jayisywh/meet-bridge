@@ -4,7 +4,7 @@ export interface UserProfile {
   full_name: string;
   avatar_url: string | null;
   bio: string | null;
-  timezone: string | null;
+  time_zone: string | null;
   provider: string | null;
   is_verified: boolean;
   created_at: string;
@@ -13,5 +13,5 @@ export interface UserProfile {
 export interface UpdateProfileRequest {
   full_name: string;
   bio?: string | null;
-  timezone?: string | null;
+  time_zone?: string | null;
 }

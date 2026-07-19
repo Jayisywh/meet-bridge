@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { AuthProvider } from "./context/AuthContext";
 import { Toaster } from "sonner";
 import { QueryProvider } from "./context/QueryContext";
+import Header from "@/components/Header";
 
 export const metadata: Metadata = {
   title: "Meet Bridge",
@@ -23,11 +24,15 @@ export default function RootLayout({
       <body className={inter.className}>
         <QueryProvider>
           <AuthProvider>
-            <main className="min-h-screen bg-linear-to-b from-blue-50 to-white">
-              {children}
-            </main>
-            <Toaster />
-            <Footer />
+            <div className="flex min-h-screen flex-col bg-linear-to-b from-blue-50 to-white">
+              <Header />
+
+              <main className="flex-1">{children}</main>
+
+              <Footer />
+            </div>
+
+            <Toaster richColors position="top-right" />
           </AuthProvider>
         </QueryProvider>
       </body>

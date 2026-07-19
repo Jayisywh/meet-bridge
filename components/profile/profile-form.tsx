@@ -32,7 +32,7 @@ const ProfileForm = () => {
       reset({
         full_name: data.full_name,
         bio: data.bio ?? "",
-        timezone: data.timezone ?? "",
+        time_zone: data.time_zone ?? "",
       });
     }
   }, [data, reset]);
@@ -96,7 +96,7 @@ const ProfileForm = () => {
           {/* Timezone */}
           <div className="space-y-1">
             <Input
-              {...register("timezone")}
+              {...register("time_zone")}
               placeholder="Timezone (e.g. Asia/Yangon)"
             />
           </div>
