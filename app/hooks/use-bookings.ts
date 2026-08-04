@@ -4,8 +4,13 @@ import {
   getAvailableSlots,
   getBookings,
   getPublicEventType,
+  updateBookingStatus,
 } from "../services/bookings";
-import { BookingStatus, CreateBookingPayload } from "../types/booking";
+import {
+  BookingStatus,
+  CreateBookingPayload,
+  UpdateBookingStatusPayload,
+} from "../types/booking";
 
 export const usePublicEventType = (username: string, slug: string) => {
   return useQuery({
@@ -46,4 +51,18 @@ export const useBookings = (status?: BookingStatus) => {
 
 export const useUpdateBookingStatus = () => {
   const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      bookingId,
+      payload,
+    }: {
+      bookingId: string;
+      payload: UpdateBookingStatusPayload;
+    }) => updateBookingStatus(bookingId, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["bookings"],
+      });
+    },
+  });
 };
